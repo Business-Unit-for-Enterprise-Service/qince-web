@@ -6,11 +6,15 @@ folder=root/'docs'
 folder.mkdir(parents=True,exist_ok=True)
 get=lambda f:(root/f).read_text(encoding='utf-8')
 ps=json.loads(get('records.json'))
+feed=json.loads(get('snapshot.json'))
+assert feed['counts']['total']==len(feed['policies'])>0
 assert len(set(p['id'] for p in ps))==len(ps)
 for p in ps:
     assert p['url'].startswith('https://') and 'gov.cn/' in p['url']
 text=get('page.html')
-for key,val in [('style',get('design.css')),('scene',skyline()),('script',get('app.js')),('records',json.dumps(ps,ensure_ascii=False).replace('<',r'\u003c'))]:
+def embedded(obj):
+    return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+for key,val in [('style',get('design.css')),('scene',skyline()),('feed',get('feed.js')),('script',get('app.js')),('news',get('news.js')),('records',embedded(ps)),('snapshot',embedded(feed))]:
     text=text.replace('%%%'+key+'%%%',val)
 (folder/'index.html').write_text(text,encoding='utf-8')
-print(len(ps),len(text))
+print('guides:',len(ps),'news:',len(feed['policies']),'characters:',len(text))

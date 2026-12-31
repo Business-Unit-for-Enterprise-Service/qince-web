@@ -37,19 +37,22 @@ function card(p){
 }
 function render(){
  $('#badge').hidden=!saved.size;
- $('#lib-title').textContent=onlySaved?'我的收藏':term?'搜索结果':'精选政策';
- $('#tabs').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c===category?'chosen':''}" aria-pressed="${c===category}">${c||'全部政策'}</button>`).join('');
+ $('#lib-title').textContent=onlySaved?'我的收藏':'政策解读';
+ $('#tabs').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c===category?'chosen':''}" aria-pressed="${c===category}">${c||'全部解读'}</button>`).join('');
  const matches=data.filter(p=>(!onlySaved||saved.has(p.id))&&(!category||p.cat===category)&&(!area.value||p.area===area.value)
   &&term.toLowerCase().split(/\s+/).every(t=>[p.name,p.cat,p.tags,p.area,p.desc,p.who,p.agency,p.rule,p.action].join(' ').toLowerCase().includes(t)));
  const fb=$('#feedback');fb.replaceChildren();
- if(onlySaved||term||category||area.value){
-  const s=document.createElement('span');s.textContent=(term?'“'+term+'” · ':'')+`共 ${matches.length} 项`;
+ if(onlySaved||category||area.value){
+  const s=document.createElement('span');s.textContent=`共 ${matches.length} 项`;
   const b=document.createElement('button');b.textContent='查看全部政策';b.dataset.reset='';fb.append(s,b);
  }
  cards.innerHTML=matches.map(card).join('')||`<div class="blank"><h3>${onlySaved&&!saved.size?'还没有收藏的政策':'没有找到相符的政策'}</h3><p>${onlySaved&&!saved.size?'点击政策卡片右上角的书签，即可在本机保存。':'可以试试“研发”或“数字化改造”，也可以重新选择政策层级。'}</p><button class="primary" data-reset>浏览政策库</button></div>`;
+ $('#guides').hidden=!!term && !matches.length && !category && !area.value;
+ renderNews(matches.length);
 }
 function go(search='',savedView=false,scroll=true){
- term=search.trim();category='';area.value='';q.value=term;onlySaved=savedView;render();
+ term=search.trim();category='';area.value='';q.value=term;onlySaved=savedView;
+ kind.value=source.value='';newsPage=1;render();
  if(scroll) $('#policies').scrollIntoView();
 }
 $('#find').onsubmit=e=>{e.preventDefault();go(q.value)};
@@ -87,7 +90,7 @@ function details(p,back=false){
  <h3>办理时间</h3><p>${p.time}</p>
  <h3>建议先备齐</h3><ul>${p.papers.map(t=>`<li>${t}</li>`).join('')}</ul>
  <div class="box"><h3>下一步</h3><p>${p.action}</p></div>
- <h3>${p.evidence} · 人工待复核</h3><p>${p.scope}</p>
+ <h3>${p.evidence}</h3><p>${p.scope}</p>
  <p class="hint">${p.agency} · ${p.basis}。备料清单和下一步为整理建议。</p>
  <div class="links">${link(p.url,'官方依据')}${p.more?link(p.more,p.extra):''}</div>
  <div class="actions">${back?'<button class="primary" data-back>返回匹配结果</button>':'<button class="primary" data-match>试试企业匹配</button>'}
@@ -136,9 +139,9 @@ function match(){
  show('智能匹配　/　企业需求初筛','了解你的企业',`
  <p>选择三项信息，查看适合优先核对的政策。</p>
  ${groups.map(([t,opts],k)=>`<h3>${k+1}. ${t}</h3><div class="picks" role="group" aria-label="${t}">${opts.map((text,n)=>`<button aria-pressed="${profile[k]===n}" data-group="${k}" data-n="${n}">${text}</button>`).join('')}</div>`).join('')}
- <p class="hint">仅在本页按所选条件筛选 ${data.length} 项政策，不提交企业资料。制造业示例为虚构场景。</p>
+ <p class="hint">按所选条件匹配 ${data.length} 项政策解读，不提交企业资料。制造业示例为虚构场景。</p>
  <p id="need" role="status"></p>
- <div class="actions"><button class="primary" data-result>查看匹配结果 ${icon('right')}</button><button class="secondary" data-sample>体验制造业示例</button></div>`);
+ <div class="actions"><button class="primary" data-result>查看匹配结果 ${icon('right')}</button><button class="secondary" data-sample>查看制造业示例</button></div>`);
 }
 function results(){
  const [reg,biz,goal]=groups.map((_,i)=>profile[i]);
@@ -166,14 +169,14 @@ function results(){
 }
 function about(){
  show('关于秦策','给西安企业的政策顾问',`<p>一项政策到底和企业有什么关系？秦策从适用对象、支持方式、限制条件和办理时间四方面整理公开文件，帮助企业决定下一步该做什么。</p>
- <div class="box"><h3>当前体验版</h3><p>已整理 ${data.length} 个政策事项，提供分类搜索、条件初筛、往期补助测算和本机收藏。资料整理于 2026 年 12 月 31 日。</p></div>
+ <div class="box"><h3>政策动态与解读</h3><p>已收录 ${feed.policies.length} 条西安政策动态，点击标题可阅读政府网站原文。另有 ${data.length} 项政策解读，支持条件初筛、往期补助测算和本机收藏。</p></div>
  <h3>怎么判断能不能申报</h3><p>先看政策范围，再查主管部门当期通知和区县要求。往期案例可用来演练，不代表新批次沿用原标准。</p>
- <h3>资料来源</h3><p>政策摘要由 AI 根据公开资料整理，尚待人工复核。匹配为本地规则筛选，建议清单由整理者拟定。示例企业和金额均为虚构。请联网查看所附原文，本页不受理申报。</p><div class="actions"><button class="primary" data-match>体验智能匹配</button><button class="secondary" data-calc>试算数字化补助</button></div>`);
+ <h3>资料来源</h3><p>政策动态来自西安市政府及有关部门、开发区的公开栏目。政策解读由 AI 根据公开资料整理，匹配在本机完成。示例企业和金额均为虚构，本页不受理申报。</p><div class="actions"><button class="primary" data-match>智能匹配</button><button class="secondary" data-calc>试算数字化补助</button></div>`);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  const d=b.dataset;
- if('home'in d)go('',false,false);
+ if('home'in d||'library'in d)go('',false,false);
  else if('saved'in d)go('',true);
  else if('reset'in d)go();
  else if('cat'in d){category=d.cat;render()}
@@ -195,4 +198,3 @@ function nav(){
  $$('nav a').forEach((a,i)=>a.classList.toggle('active',below===(i===1)));
 }
 window.addEventListener('scroll',nav,{passive:true});
-render();

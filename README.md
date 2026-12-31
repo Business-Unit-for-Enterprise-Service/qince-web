@@ -1,8 +1,10 @@
 # 秦策 · 西安企业政策顾问
 
-**[打开体验版](https://business-unit-for-enterprise-service.github.io/qince-web/)** · [政策出处与核对说明](https://github.com/Business-Unit-for-Enterprise-Service/shaanxi-policy-monitor/blob/main/showcase/qince/SOURCES.md)
+**[打开秦策](https://business-unit-for-enterprise-service.github.io/qince-web/)** · [西安政策动态数据源](https://github.com/Business-Unit-for-Enterprise-Service/shaanxi-policy-monitor/tree/xian-data/site) · [解读依据](https://github.com/Business-Unit-for-Enterprise-Service/shaanxi-policy-monitor/blob/main/showcase/qince/SOURCES.md)
 
-搜索政策，或选择「智能匹配 → 体验制造业示例 → 试算往期补助」。页面仅在浏览器内筛选，不提交企业资料。六项政策摘要待人工复核，示例企业和金额为虚构数据，不代表正在受理或实际获批。
+首页按发布日期展示西安政府网站的政策动态。按来源和类型筛选，点击标题直达原文，点击采集时间查看各栏目的更新情况。申报与征集是文件类型，不代表仍在受理。
+
+搜索同时覆盖动态和政策解读。六项解读支持收藏和智能匹配，选择「智能匹配 → 查看制造业示例 → 试算往期补助」可查看示例。企业信息仅在本机使用，示例企业和金额为虚构数据。
 
 ![秦策首页](preview.png)
 
@@ -10,4 +12,8 @@
 
 ## 维护网页
 
-编辑 `records.json`、`page.html`、`design.css` 或 `app.js`，在仓库根目录用 Python 3.11+ 运行 `python build.py`。安装 Python Playwright 与 Chromium 后可运行 `python checkpage.py` 检查交互并更新预览图。将源码和生成的 `docs/index.html` 一并提交到 main，GitHub Pages 从 docs 目录发布。
+网页先显示内置快照或本机保存的较新版本。在线打开时，`news.js` 会读取采集仓库 `xian-data` 分支上由 GitHub Actions 更新的 `site/latest.json`。`feed.js` 检查栏目、官方原文地址、发布日期及数量，仅保留展示所需字段。网络异常、数据过旧、收录量异常减少或所有栏目均未更新时，沿用上次有效版本。动态和解读分别计数，同一文件可同时有原文和解读。
+
+更新内置快照时，用 Node.js 运行 `node snapshot.js <下载的latest.json路径>`。日常在线更新无需重新打包。解读维护在 `records.json` 中。
+
+修改后在仓库根目录用 Python 3.11+ 运行 `python build.py`。安装 Python Playwright 与 Chromium 后可运行 `python checkpage.py` 检查交互、数据更新和离线回退并更新预览图。将源码和生成的 `docs/index.html` 一并提交到 main，GitHub Pages 从 docs 目录发布。
