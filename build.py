@@ -14,7 +14,9 @@ for p in ps:
 text=get('page.html')
 def embedded(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-for key,val in [('style',get('design.css')),('scene',skyline()),('feed',get('feed.js')),('script',get('app.js')),('news',get('news.js')),('records',embedded(ps)),('snapshot',embedded(feed))]:
+for key,val in [('style',get('design.css')+'\n'+get('planner.css')),('scene',skyline()),
+                ('feed',get('feed.js')),('script',get('app.js')),('planner',get('planner.js')),
+                ('news',get('news.js')),('records',embedded(ps)),('snapshot',embedded(feed))]:
     text=text.replace('%%%'+key+'%%%',val)
 (folder/'index.html').write_text(text,encoding='utf-8')
 print('guides:',len(ps),'news:',len(feed['policies']),'characters:',len(text))

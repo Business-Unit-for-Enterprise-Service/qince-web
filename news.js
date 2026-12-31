@@ -65,6 +65,15 @@ function newsItem(p){
  const time=a.querySelector('time');
  time.dateTime=time.textContent=p.published_date;
  time.title='发布日期';
+ const plan=planForArticle(p.url);
+ if(plan){
+  const button=document.createElement('button');
+  Object.assign(button.dataset,plan);
+  button.className='cal-link';
+  button.setAttribute('aria-label',`查看申报日历：${p.title}`);
+  button.innerHTML=icon('calendar')+'申报日历';
+  li.append(button);
+ }
  return li;
 }
 function renderNews(guideCount){

@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icons={
+  calendar:`<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/>`,
   pin:`<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>`,
   save:`<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/>`,
   spark:`<path d="M10 3c1.5 7 2.5 8 9 9-6.5 1.5-7.5 2.5-9 10-1.4-7-2-8.5-8-10 6-1 7-2 8-9Z" fill="currentColor"/><path d="M18.5 2v6M15.5 5h6M19 16v4m-2-2h4"/>`,
@@ -84,7 +85,7 @@ function details(p,back=false){
  show(`政策解读　/　${p.area}　/　${p.cat}`,p.name,`
  ${statusTag(p)}
  <div class="box"><h3>支持方式</h3><p>${p.rule}</p>
- ${p.end?'<div class="actions"><button class="primary" data-calc>测算往期补助上限 '+icon('right')+'</button></div>':''}</div>
+ ${p.end?'<div class="actions"><button class="primary" data-calc>测算往期补助上限 '+icon('right')+'</button><button class="secondary" data-plan="digital" data-batch="4">第四批申报日历</button></div>':''}</div>
  <h3>哪些企业值得关注</h3><p>${p.who}</p>
  <h3>还需要核对什么</h3><p>${p.exclude}</p>
  <h3>办理时间</h3><p>${p.time}</p>
@@ -108,7 +109,7 @@ function calc(){
  </div>
  <div class="box" aria-live="polite" id="estimate"></div>
  <p class="hint">已假设主体、项目日期、支出范围及不重复支持等条件成立。实际补助另受评测、审核及财政预算影响。该批于 2026 年 9 月截止。</p>
- <div class="actions"><button class="primary" data-id="${p.id}">查看完整条件</button>${link(p.url,'市工信局原文')}</div>`);
+ <div class="actions"><button class="primary" data-id="${p.id}">查看完整条件</button><button class="secondary" data-plan="digital" data-batch="4">第四批申报日历</button>${link(p.url,'市工信局原文')}</div>`);
  for(const el of $$('.fields input,.fields select')) el.oninput=calculate;
  calculate()
 }
@@ -177,6 +178,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  const d=b.dataset;
  if('home'in d||'library'in d)go('',false,false);
+ else if('plan'in d){
+  if(panel.open)panel.close();
+  selectPlan(d.plan,d.batch);
+  if(!b.closest('#calendar'))$('#calendar').scrollIntoView();
+ }
  else if('saved'in d)go('',true);
  else if('reset'in d)go();
  else if('cat'in d){category=d.cat;render()}
@@ -194,7 +200,8 @@ document.addEventListener('click',e=>{
  else if('result'in d||'back'in d)results();
 });
 function nav(){
- const below=$('#policies').getBoundingClientRect().top<=90||scrollY+innerHeight>=document.documentElement.scrollHeight-2&&scrollY>0;
- $$('nav a').forEach((a,i)=>a.classList.toggle('active',below===(i===1)));
+ const current=$('#policies').getBoundingClientRect().top<=90||scrollY+innerHeight>=document.documentElement.scrollHeight-2&&scrollY>0
+   ?'#policies':$('#calendar').getBoundingClientRect().top<=90?'#calendar':'#top';
+ $$('nav a').forEach(a=>a.classList.toggle('active',a.hash===current));
 }
 window.addEventListener('scroll',nav,{passive:true});

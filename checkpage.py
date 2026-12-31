@@ -23,6 +23,40 @@ with sync_playwright() as p:
         if width not in (1440,390,320):
             page.close()
             continue
+        def tick(i):loc('.prep-list input').nth(i).check()
+        def prep_count():return loc('.prep-list input:checked').count()
+        click('#open-prep')
+        tick(1)
+        tick(2)
+        assert '11 月 1 日' in loc('.prep-list').inner_text()
+        click('#prep-done')
+        page.reload()
+        assert '2 / 6' in loc('#prep-count').inner_text()
+        loc('#period').select_option('5')
+        assert all(t in loc('#timeline').inner_text() for t in ('10 月 30 日','11 月 3 日'))
+        click('#open-prep')
+        assert prep_count()==1 and '10 月 1 日' in loc('.prep-list').inner_text()
+        assert loc('.prep-list input').nth(1).is_checked()
+        click('#prep-done')
+        click('.plan-switch [data-plan="quarter"]')
+        assert loc('#plan-links a').count()==0
+        assert '2026 年 10–12 月' in loc('#timeline').inner_text()
+        click('#open-prep')
+        tick(0)
+        tick(1)
+        click('#prep-done')
+        click('#late')
+        assert '2027 年 4–6 月' in loc('#timeline').inner_text()
+        assert '2026 年 10–12 月' in loc('#timeline').inner_text()
+        assert '2 / 5' in loc('#prep-count').inner_text()
+        loc('#period').select_option(label='2027 年第二季度')
+        assert '1 / 5' in loc('#prep-count').inner_text()
+        loc('#period').select_option(label='2026 年第四季度')
+        assert '2025 年度' in loc('#timeline').inner_text() and '0 / 5' in loc('#prep-count').inner_text()
+        assert page.evaluate('document.body.scrollWidth<=innerWidth'),width
+        click('#updates [data-plan="patent"]')
+        assert '17:00' in loc('#timeline').inner_text() and loc('#plan-links a').count()==2
+        assert page.evaluate('document.body.scrollWidth<=innerWidth'),width
         click('#coverage')
         assert loc('.columns a').count()==feed['counts']['sources']
         assert loc('#panel').evaluate('(e)=>e.scrollWidth<=e.clientWidth')

@@ -17,7 +17,7 @@
 <path d="m2 16 19 9v5L2 21zM44 16l-19 9v5l19-9Z" fill="white"/>
 </svg>秦策</a>
 <span class="loc"><i data-icon="pin"></i>西安</span>
-<nav><a href="#top" data-home class="active">首页</a><a href="#policies" data-library>政策库</a><button data-calc>补贴测算</button><button data-about>关于秦策</button></nav>
+<nav><a href="#top" data-home class="active">首页</a><a href="#calendar">政策日历</a><a href="#policies" data-library>政策库</a><button data-calc>补贴测算</button><button data-about>关于秦策</button></nav>
 <div class="tools"><button class="saved" data-saved aria-label="我的收藏"><i data-icon="save"></i><span>我的收藏</span><b id="badge" hidden></b></button>
 <button class="primary" data-match><i data-icon="spark"></i>智能匹配</button></div>
 </div></header>
@@ -27,10 +27,40 @@
 <div class="wrap"><div class="intro">
 <p class="eyebrow">西安企业政策顾问</p>
 <h1>找准政策，<em>算清补贴</em></h1>
-<p class="subtitle">从申报条件到材料清单，帮你找到适合企业的政策。</p>
+<p class="subtitle">查申报条件，看办理时间，按批次准备企业资料。</p>
 <form id="find" role="search"><i data-icon="search"></i><input type="search" autocomplete="off" id="q" placeholder="搜索政策、行业或关键词" aria-label="搜索政策、行业或关键词"><button class="primary">搜索政策</button></form>
 <div class="quick">热门搜索<button>数字化改造</button><button>高新技术企业</button><button>研发费用</button><button>先投后股</button></div>
 </div></div>
+</section>
+<section class="wrap" id="calendar" aria-labelledby="cal-title">
+<div class="cal-head">
+<h2 id="cal-title">政策日历</h2>
+<div class="plan-switch" role="group" aria-label="选择政策">
+<button data-plan="digital">数字化改造</button>
+<button data-plan="quarter">季度补贴示例</button>
+<button data-plan="patent">中国专利奖</button>
+</div>
+<a class="textlink" href="#policies" data-library>政策动态 <i data-icon="down"></i></a>
+</div>
+<div class="planner">
+<div class="plan-top">
+<div class="plan-controls">
+<i data-icon="calendar"></i>
+<label id="period-field"><select id="period" aria-label="申报批次"></select><i data-icon="down"></i></label>
+<span id="plan-status"></span>
+<label id="late-field" hidden><input id="late" type="checkbox">次季补报</label>
+</div>
+<div id="plan-links"></div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<ol id="timeline"></ol>
+<p id="plan-note"></p>
+</div>
+<div class="plan-bottom">
+<div class="prep"><progress id="prep-meter" aria-label="备料进度"></progress><span id="prep-count" role="status"></span></div>
+<button class="textlink" id="open-prep" aria-haspopup="dialog">备料清单 <i data-icon="right"></i></button>
+</div>
+</div>
 </section>
 <section class="wrap library" id="policies" aria-label="政策库">
 <div id="search-summary" aria-live="polite" hidden><span></span><button class="textlink" data-reset>清除搜索</button></div>
@@ -67,6 +97,7 @@
 const initialFeed=%%%snapshot%%%;
 %%%feed%%%
 %%%script%%%
+%%%planner%%%
 %%%news%%%</script>
 </body>
 </html>
