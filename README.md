@@ -6,6 +6,8 @@
 
 ![秦策首页](preview.png)
 
+产品需求：[问问秦策 · 企业政策对话顾问](requirements/policy-advisor.md)（待评审，尚未开发）。
+
 ## 维护网页
 
 编辑 `records.json`、`page.html`、`design.css` 或 `app.js`，在仓库根目录用 Python 3.11+ 运行 `python build.py`。安装 Python Playwright 与 Chromium 后可运行 `python checkpage.py` 检查交互并更新预览图。将源码和生成的 `docs/index.html` 一并提交到 main，GitHub Pages 从 docs 目录发布。
