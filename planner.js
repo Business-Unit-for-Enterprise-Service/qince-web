@@ -23,6 +23,7 @@ function digitalPlan(n){
  const d=digitalBatches[n],prefix=`digital-2026-${n}`;
  return {
   name:`数字化改造补助 · 2026 年${d.name}`,status:'往期 · 已截止',
+  needs:[{period:'2025',metric:'revenue',optional:true}],
   links:link(`https://www.xa.gov.cn/gk/czzj/zxzjgl/${d.article}.html`,'市工信局原文'),
   steps:[
    ['企业划型','2025 年度','上年度营收，或按从业人数判断'],
@@ -48,6 +49,7 @@ function quarterPlan(index){
  const year=Math.floor(index/4)-1,prev=index-1,submit=index+Number(late.checked);
  return {
   name:`季度补贴示例 · ${quarterLabel(index)}`,status:'虚构规则',links:'',
+  needs:[{period:String(year),metric:'revenue'},{period:`${Math.floor(prev/4)}-Q${prev%4+1}`,metric:'paid'}],
   steps:[
    ['资格判断',`${year} 年度`,'上年度营业收入 · 1–12 月'],
    ['补贴测算',quarterSpan(prev),'上一自然季度实付金额'],
@@ -110,21 +112,25 @@ function drawPlan(){
  $('#plan-links').innerHTML=plan.links;
  $('#timeline').innerHTML=plan.steps.map(([label,date,desc])=>`<li><span>${label}</span><strong>${date}</strong><small>${desc}</small></li>`).join('');
  $('#plan-note').textContent=plan.note;
+ ledger.renderPlan(plan.needs||[]);
  updatePrep();
 }
+const activePrep=()=>ledger.company?new Set(ledger.company.prep):prepared;
 function updatePrep(){
- const count=plan.materials.filter(([id])=>prepared.has(id)).length,total=plan.materials.length;
+ const current=activePrep();
+ const count=plan.materials.filter(([id])=>current.has(id)).length,total=plan.materials.length;
  $('#prep-meter').max=total;$('#prep-meter').value=count;
  $('#prep-count').textContent=`已备 ${count} / ${total} 项`;
  const s=$('#prep-summary');
- if(s)s.textContent=`已备 ${count} / ${total} 项 · ${ephemeral?'勾选仅本次有效':'仅在本机保存勾选状态'}`;
+ const temporary=ledger.company?!ledger.persistent():ephemeral;
+ if(s)s.textContent=`${ledger.company?.name||'访客'} · 已备 ${count} / ${total} 项 · ${temporary?'勾选仅本次有效':'仅在本机保存勾选状态'}`;
 }
 periodSelect.onchange=late.onchange=drawPlan;
 $('#open-prep').onclick=()=>{
  show('政策日历　/　备料清单',plan.name,`
  <p id="prep-summary" role="status"></p>
  <div class="prep-list">${plan.materials.map(([id,label])=>
-  `<label><input type="checkbox" value="${id}" ${prepared.has(id)?'checked':''}><span>${label}</span></label>`
+  `<label><input type="checkbox" value="${id}" ${activePrep().has(id)?'checked':''}><span>${label}</span></label>`
  ).join('')}</div>
  <p class="hint">${planName==='quarter'?'示例仅用于理解取数期间，不代表实际发布的补贴。':'本清单列出重点材料，完整要求及格式请查原文和附件。'}
  ${planName==='digital'?'同年度的财务报告可跨批次复用，其余材料按批次勾选。':''}</p>
@@ -135,10 +141,17 @@ $('#open-prep').onclick=()=>{
  $('#prep-done').onclick=()=>panel.close();
  $('.prep-list').onchange=e=>{
   const {value,checked}=e.target;
-  checked?prepared.add(value):prepared.delete(value);
-  try{localStorage.setItem(prepKey,JSON.stringify([...prepared]));ephemeral=false}catch{ephemeral=true}
+  const current=activePrep();
+  checked?current.add(value):current.delete(value);
+  if(ledger.company){
+   const problem=ledger.setPrep(current);
+   if(problem){e.target.checked=!checked;$('#prep-summary').textContent=problem;return}
+  }else{
+   try{localStorage.setItem(prepKey,JSON.stringify([...prepared]));ephemeral=false}catch{ephemeral=true}
+  }
   updatePrep();
  };
 };
 const initialPlan=new URLSearchParams(location.search).get('plan');
 selectPlan(['quarter','patent'].includes(initialPlan)?initialPlan:'digital');
+if(new URLSearchParams(location.search).get('ledger')==='1')ledger.open();

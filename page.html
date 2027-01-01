@@ -17,8 +17,8 @@
 <path d="m2 16 19 9v5L2 21zM44 16l-19 9v5l19-9Z" fill="white"/>
 </svg>秦策</a>
 <span class="loc"><i data-icon="pin"></i>西安</span>
-<nav><a href="#top" data-home class="active">首页</a><a href="#calendar">政策日历</a><a href="#policies" data-library>政策库</a><button data-calc>补贴测算</button><button data-about>关于秦策</button></nav>
-<div class="tools"><button class="saved" data-saved aria-label="我的收藏"><i data-icon="save"></i><span>我的收藏</span><b id="badge" hidden></b></button>
+<nav><a href="#top" data-home class="active">首页</a><a href="#calendar">政策日历</a><button data-ledger aria-haspopup="dialog">企业台账</button><a href="#policies" data-library>政策库</a><button data-calc>补贴测算</button><button data-about>关于秦策</button></nav>
+<div class="tools"><button class="mobile-ledger textlink" data-ledger aria-haspopup="dialog">企业台账</button><button class="saved" data-saved aria-label="我的收藏"><i data-icon="save"></i><span>我的收藏</span><b id="badge" hidden></b></button>
 <button class="primary" data-match><i data-icon="spark"></i>智能匹配</button></div>
 </div></header>
 <main>
@@ -56,6 +56,7 @@
 <ol id="timeline"></ol>
 <p id="plan-note"></p>
 </div>
+<section id="plan-ledger" aria-label="本批次取数"></section>
 <div class="plan-bottom">
 <div class="prep"><progress id="prep-meter" aria-label="备料进度"></progress><span id="prep-count" role="status"></span></div>
 <button class="textlink" id="open-prep" aria-haspopup="dialog">备料清单 <i data-icon="right"></i></button>
@@ -90,13 +91,14 @@
 </section>
 </section>
 </main>
-<footer><div class="wrap"><strong>秦策</strong><span>西安企业政策顾问</span><button data-calc>补贴测算</button><button data-about>关于秦策</button><a href="#top">返回顶部 ↑</a></div></footer>
+<footer><div class="wrap"><strong>秦策</strong><span>西安企业政策顾问</span><button data-ledger aria-haspopup="dialog">企业台账</button><button data-calc>补贴测算</button><button data-about>关于秦策</button><a href="#top">返回顶部 ↑</a></div></footer>
 <dialog id="panel" aria-labelledby="caption"><div class="modalhead"><span id="panelType"></span><button class="close" aria-label="关闭" id="close"><i data-icon="x"></i></button></div><div class="body" id="content"></div></dialog>
 <div role="status" id="toast"></div>
 <script>const data=%%%records%%%;
 const initialFeed=%%%snapshot%%%;
 %%%feed%%%
 %%%script%%%
+%%%ledger%%%
 %%%planner%%%
 %%%news%%%</script>
 </body>

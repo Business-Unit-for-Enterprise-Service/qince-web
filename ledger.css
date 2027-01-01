@@ -1,0 +1,106 @@
+nav{gap:clamp(18px,2.2vw,36px)}
+.mobile-ledger{display:none}
+footer button+button{margin-left:0}
+#plan-ledger{margin-top:15px;border-bottom:1px solid var(--edge);padding-bottom:13px;font-size:14px}
+.ledger-line,.ledger-need,.ledger-bar,.ledger-tabs,.ledger-period,.ledger-foot,.ledger-value{display:flex;align-items:center;gap:12px}
+.ledger-line .textlink{gap:5px}
+.ledger-line .textlink svg:last-child{width:15px}
+.ledger-owner{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+#toggle-values,.ledger-empty{margin-left:auto;font-size:13px}
+.ledger-empty{color:var(--muted)}
+.ledger-needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:12px}
+.ledger-need{border-radius:10px;padding:11px 15px;background:#f5f9ff;margin-top:11px;line-height:1.55}
+.ledger-need>span{margin-right:auto}
+.ledger-need small,#ledger small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.ledger-need strong{font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.missing{color:#975307}
+.recorded,.body .ledger-success{color:#007469}
+#panel:has(#ledger){width:min(820px,94%)}
+#ledger,#calc-origin,#prep-summary{overflow-wrap:anywhere}
+.ledger-intro{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0 22px}
+.ledger-intro>div{background:#f3f7ff;border-radius:10px;padding:14px}
+.ledger-intro strong{color:#204b9b}
+.ledger-intro small{margin-top:3px}
+#ledger input:not([type=checkbox]),#ledger select{min-width:0;border-radius:8px;border:1px solid #ccd9ed;background:white;padding:8px 11px;height:41px;color:var(--ink);font-size:14px}
+#ledger input:not([type=checkbox]){width:100%}
+#ledger input:focus-visible,#ledger select:focus-visible{outline:2px solid #6ca4ff;outline-offset:0}
+.ledger-input{flex-direction:column;align-items:stretch;gap:5px;font-size:14px;min-width:0}
+.ledger-consent{gap:9px;font-size:14px;margin:18px 0 6px;cursor:pointer}
+.ledger-consent input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--blue)}
+.ledger-danger{margin-left:auto;color:#b03937}
+.body .ledger-alert{color:#a03823}
+#ledger-message:not(:empty){margin-top:12px;font-size:14px}
+.ledger-bar{gap:18px;font-size:14px;margin-bottom:18px}
+.ledger-bar strong{flex:1}
+#ledger-company{flex:1;font-weight:600;text-overflow:ellipsis}
+.ledger-tabs{padding:4px;background:#eef3fc;border-radius:11px;gap:4px}
+.ledger-tabs button{padding:8px;flex:1;color:#4b6385;border-radius:8px}
+.ledger-tabs [aria-pressed=true]{background:white;box-shadow:0 1px 5px #17336518;color:var(--blue);font-weight:650}
+.ledger-period{margin:16px 0;flex-wrap:wrap;gap:9px}
+.ledger-period:empty{display:none}
+#ledger-span{margin-left:auto;font-size:13px;color:var(--muted)}
+#ledger-saved{font-size:14px;gap:3px}
+.ledger-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px;font-variant-numeric:tabular-nums}
+.ledger-version .ledger-bar{margin-bottom:3px}
+.project-meta{display:grid;gap:12px;grid-template-columns:1.4fr 1fr 1fr;margin:16px 0}
+.ledger-grid{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding:12px 8px}
+.ledger-head{background:#f6f9fe;font-size:13px;color:var(--muted);padding-block:9px;border-radius:7px}
+.ledger-row{font-size:14px;border-bottom:1px solid var(--edge)}
+.ledger-row label{display:block}
+.ledger-row:last-of-type{margin-bottom:9px}
+.ledger-focus{background:#edf6ff}
+.ledger-value{position:relative;min-width:0}
+.ledger-value span{position:absolute;right:12px;pointer-events:none;color:var(--muted)}
+#ledger .ledger-value input[inputmode]{padding-right:32px;font-variant-numeric:tabular-nums}
+#ledger-form .hint{margin-top:12px}
+#reason-label{margin-top:10px}
+.ledger-foot{margin-top:18px;font-size:13px;color:var(--muted);gap:6px}
+.ledger-version{margin:20px 0 0;padding:15px;border:1px solid var(--edge);border-radius:12px}
+.ledger-version h3{margin-top:0}
+.ledger-version .ledger-row:last-child{border:0;margin:0}
+@media(min-width:961px) and (max-width:1080px){nav{font-size:15px;gap:17px}.topbar{gap:10px}.tools{gap:12px}}
+@media(min-width:731px) and (max-width:830px){nav{gap:14px}.topbar{gap:8px}.tools{gap:11px}}
+@media(max-width:730px){
+ .mobile-ledger{display:flex;font-size:14px}
+ .loc{display:none}
+ .ledger-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel:has(#ledger){width:100%}
+ #plan-ledger{font-size:13px}
+ .ledger-line{gap:8px}
+ .ledger-empty{display:none}
+ .ledger-needs{gap:0}
+ .ledger-need{padding:10px;gap:9px;flex-wrap:wrap}
+ .ledger-need small,.ledger-need strong{font-size:12px}
+ .ledger-need button{margin-left:auto}
+ .ledger-need strong+button{margin-left:0}
+ .ledger-bar{flex-wrap:wrap;gap:10px 19px}
+ #ledger-company{flex-basis:100%}
+ .ledger-intro{gap:7px;margin-block:12px}
+ .ledger-intro>div{padding:10px}
+ #ledger small{font-size:12px}
+ .ledger-period{margin:12px 0;gap:8px}
+ #ledger-span{margin:0;width:100%}
+ .ledger-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-inline:0}
+ .ledger-row label{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+ .ledger-focus{box-shadow:10px 0 #edf6ff,-10px 0 #edf6ff}
+ .ledger-head{display:flex;justify-content:space-between;gap:5px;padding:7px 4px;font-size:12px}
+ .ledger-head span:nth-child(2){display:none}
+ .ledger-head span:last-child:before{content:"数值与"}
+ .project-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .project-meta label:first-child,.ledger-version .ledger-row span:last-child{grid-column:1/-1}
+ #ledger input:not([type=checkbox]),#ledger select{font-size:16px;padding-inline:7px}
+ #ledger input::placeholder{font-size:13px}
+ #ledger .actions{margin-top:15px;font-size:14px;gap:10px 4px}
+ .ledger-foot{align-items:flex-start}
+ .ledger-danger{margin-left:7px}
+ footer .wrap{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .tools,.topbar{gap:9px}
+ .tools .primary{padding-inline:9px}
+ .tools .primary i{display:none}
+ .ledger-row,.project-meta{grid-template-columns:minmax(0,1fr)}
+ .ledger-need>span{width:100%}
+ .ledger-need strong+button{margin-left:auto}
+ #ledger .actions button{font-size:13px;padding-inline:9px}
+}

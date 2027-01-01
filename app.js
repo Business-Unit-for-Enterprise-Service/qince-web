@@ -97,10 +97,10 @@ function details(p,back=false){
  <div class="actions">${back?'<button class="primary" data-back>返回匹配结果</button>':'<button class="primary" data-match>试试企业匹配</button>'}
  <button class="secondary" data-star="${p.id}">${icon('save')}${saved.has(p.id)?'取消收藏':'收藏政策'}</button></div>`);
 }
-function calc(){
+function calc(project){
  const p=getRecord('XA-003');
  show('补贴测算　/　2026 年第四批已截止','数字化改造补助测算',`
- <p><strong>虚构算例</strong> · 合同、发票、实付金额和评测等级均为演示假设。可替换为自己的数据，试算往期理论上限。</p>
+ <p id="calc-origin"><strong>虚构算例</strong> · 合同、发票、实付金额和评测等级均为演示假设。可替换为自己的数据，试算往期理论上限。</p>
  <div class="fields" style="margin-top:16px">
  <label>合同金额（万元）<input type="number" min="0" step=".01" value="120" id="contract"></label>
  <label>不含税发票额（万元）<input type="number" min="0" step=".01" value="100" id="invoice"></label>
@@ -110,6 +110,19 @@ function calc(){
  <div class="box" aria-live="polite" id="estimate"></div>
  <p class="hint">已假设主体、项目日期、支出范围及不重复支持等条件成立。实际补助另受评测、审核及财政预算影响。该批于 2026 年 9 月截止。</p>
  <div class="actions"><button class="primary" data-id="${p.id}">查看完整条件</button><button class="secondary" data-plan="digital" data-batch="4">第四批申报日历</button>${link(p.url,'市工信局原文')}</div>`);
+ if(project){
+  $('#calc-origin').textContent=`${ledger.company.name} · ${project.name} · 台账第 ${project.version} 版（元换算为万元）。缺项留空，请另选评测等级。调整试算值不会改写台账。`;
+  for(const field of $$('.fields input')){
+   const entry=project.values[field.id];
+   field.step='0.000001';
+   field.value=entry?(Number(entry.value)/10000).toFixed(6):'';
+  }
+  $('#level').value='';
+  const back=document.createElement('button');
+  back.className='secondary';back.textContent='返回项目台账';
+  back.onclick=()=>ledger.open({group:'project',period:project.key});
+  $('#content .actions').prepend(back);
+ }
  for(const el of $$('.fields input,.fields select')) el.oninput=calculate;
  calculate()
 }
@@ -119,7 +132,7 @@ function calculate(){
  if(!cap){out.textContent='评测等级待确认，暂不能确定补助上限。';return}
  if(cap==='0'){out.textContent='本批要求改造后至少达到二级，当前等级未达到门槛。';return}
  const base=Math.min(...cash),result=Math.min(base*.5,+cap);
- const num=v=>v.toLocaleString('zh-CN',{maximumFractionDigits:4});
+ const num=v=>v.toLocaleString('zh-CN',{maximumFractionDigits:7});
  out.innerHTML=`<p>模拟上限　<big>${num(result)} 万元</big></p>
  <p>三项取低值 ${num(base)} 万元 × 50% = ${num(base*.5)} 万元。${$('#level').selectedOptions[0].textContent}封顶 ${cap} 万元，${base*.5>+cap?'取等级上限。':'按投入比例测算。'}</p>`;
 }
